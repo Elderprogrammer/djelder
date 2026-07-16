@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJ Elder | Twitch</title>
+  <style>
+    :root {
+      --bg: #04060f;
+      --text: #f5f7ff;
+      --surface: rgba(10, 14, 30, 0.94);
+      --border: rgba(255, 255, 255, 0.10);
+      --shadow: 0 24px 72px rgba(0, 0, 0, 0.32);
+      --button: linear-gradient(135deg, #6f9cff, #c965ff);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, rgba(111, 156, 255, 0.16), transparent 28%),
+                  radial-gradient(circle at bottom right, rgba(201, 101, 255, 0.10), transparent 24%),
+                  var(--bg);
+    }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      width: 100%;
+      backdrop-filter: blur(14px);
+      background: rgba(4, 6, 15, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-button {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tab-button:hover,
+    .tab-button.active {
+      background: rgba(111, 156, 255, 0.18);
+      border-color: rgba(111, 156, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    main {
+      margin-top: 86px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      min-height: calc(100vh - 86px);
+    }
+
+    .app-shell {
+      width: min(1160px, 100%);
+      display: grid;
+      gap: 24px;
+    }
+
+    .section-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(6, 8, 18, 0.96);
+      box-shadow: var(--shadow);
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+
+    .section-card.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .media-layer,
+    .video-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.46) saturate(1.15);
+    }
+
+    .media-layer {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.84;
+    }
+
+    .video-layer {
+      opacity: 0.82;
+    }
+
+    .dimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 6, 15, 0.18), rgba(4, 6, 15, 0.88));
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 42px;
+      display: grid;
+      gap: 20px;
+      max-width: 760px;
+      background: rgba(4, 6, 15, 0.28);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .content h1 {
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .content p {
+      font-size: 1rem;
+      opacity: 0.94;
+      max-width: 760px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .external-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 190px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 700;
+      background: var(--button);
+      text-decoration: none;
+      box-shadow: 0 20px 36px rgba(111, 156, 255, 0.24);
+    }
+
+    .external-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.88);
+      font-size: 0.92rem;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(255,255,255,0.66);
+      font-size: 0.95rem;
+      padding: 16px 0 10px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .content {
+        padding: 28px;
+      }
+
+      .section-card {
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .tab-button,
+      .external-link {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">DJ Elder</div>
+      <nav>
+        <button class="tab-button active" data-target="twitch">Twitch csatorna</button>
+        <button class="tab-button" data-target="livemix">LiveMix</button>
+        <button class="tab-button" data-target="insta">Instagram</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-shell">
+      <article class="section-card active" id="twitch">
+        <div class="content">
+          <h1>Twitch csatorna</h1>
+          <p>Válaszd ezt a fület, hogy a Twitch csatornád oldalát app-szerű nézetben lásd. A gombra kattintva megnyithatod a csatornát külön ablakban.</p>
+          <div class="actions">
+            <a class="external-link" href="https://www.twitch.tv/djelder01" target="_blank" rel="noreferrer">Megnyitom a Twitchet</a>
+            <span class="badge">Link a Twitch oldalra</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card" id="livemix">
+        <div class="content">
+          <h1>LiveMix</h1>
+          <p>Itt a LiveMix rész jelenik meg, és a gombra kattintva megnyithatod az élő adást.</p>
+          <div class="actions">
+            <a class="external-link" href="https://www.twitch.tv/djelder01" target="_blank" rel="noreferrer">LiveMix megnyitása</a>
+            <span class="badge">Élő adás</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card" id="insta">
+        <div class="content">
+          <h1>Instagram</h1>
+          <p>Instagram szekció: itt nyithatod meg az Insta profilt egy kattintással.</p>
+          <div class="actions">
+            <a class="external-link" href="https://www.instagram.com/djeld_er?igsh=MTIxc2FpdmhjMGVuNQ%3D%3D&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnbDznBgOTmFJgDTZ_w6imFevvXlVarwq_1zr7KjS9FU6LM7mN13paCom_UlA_aem_V8yqvQ6RaTxvF-Zm2CIXzg" target="_blank" rel="noreferrer">Instagram megnyitása</a>
+            <span class="badge">Instagram profil</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>DJ Elder app-szerű oldal: kattints a fülre, majd a megnyitás gombra.</p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-button');
+    const cards = document.querySelectorAll('.section-card');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.target;
+
+        buttons.forEach(btn => btn.classList.toggle('active', btn === button));
+        cards.forEach(card => card.classList.toggle('active', card.id === target));
+      });
+    });
+  </script>
+</body>
+</html>
